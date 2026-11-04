@@ -37,12 +37,5 @@ class CareFillyConfig(AppConfig):
     verbose_name = _("CARE Filly Backend")
 
     def ready(self):
-        from care.security.permissions.base import PermissionController
-
-        # Importing the security module registers FillyAccess with the
-        # AuthorizationController (see care_filly.security.authorization).
-        from care_filly.security import FillyAccess, FillyPermissions  # noqa: F401
-
-        PermissionController.register_permission_handler(FillyPermissions)
-        # Core may have built this cache at import time, before plugins register.
-        PermissionController.cache = {}
+        # Importing registers FillyAccess with the AuthorizationController.
+        from care_filly.security import authorization  # noqa: F401
