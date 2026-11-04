@@ -44,3 +44,5 @@ class CareFillyConfig(AppConfig):
         from care_filly.security import FillyAccess, FillyPermissions  # noqa: F401
 
         PermissionController.register_permission_handler(FillyPermissions)
+        # Core may have built this cache at import time, before plugins register.
+        PermissionController.cache = {}
